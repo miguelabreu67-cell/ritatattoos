@@ -77,15 +77,25 @@ image.className = 'Construction-Image';
 
 //botao real e clicavel
 const button = document.createElement('button');
+const som = new Audio('somdeobra.mp3');
 button.className = 'Construction-Button';
 button.textContent = 'Entrar no Site';
 
 
-//quando o botao for clicado, remove o aviso desaparece
+// Toca o MP3 durante 5 segundos antes de entrar no site.
 button.addEventListener('click', function() {
+    button.disabled = true;
+    button.textContent = 'Aguarda...';
+    som.currentTime = 0;
+    som.play().catch(error => console.error('Não foi possível reproduzir o som:', error));
+
+    window.setTimeout(function() {
+        som.pause();
+        som.currentTime = 0;
         sessionStorage.setItem('siteEmConstrucao', 'true');
-    overlay.style.display = 'none';
-    document.body.style.overflow = 'auto'; // Permitir rolagem novamente
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Permitir rolagem novamente
+    }, 5000);
 });
 
 box.appendChild(image);
