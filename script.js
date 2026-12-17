@@ -77,25 +77,30 @@ image.className = 'Construction-Image';
 
 //botao real e clicavel
 const button = document.createElement('button');
-const som = new Audio('somdeobra.mp3');
 button.className = 'Construction-Button';
 button.textContent = 'Entrar no Site';
 
 
-// Toca o MP3 durante 5 segundos antes de entrar no site.
+// Toca um som suave durante 5 segundos antes de entrar no site.
 button.addEventListener('click', function() {
     button.disabled = true;
-    button.textContent = 'Aguarda...';
-    som.currentTime = 0;
-    som.play().catch(error => console.error('Não foi possível reproduzir o som:', error));
+    button.textContent = 'Aguarda... Estamos a limpar o estaleiro para a visita!';
 
-    window.setTimeout(function() {
-        som.pause();
-        som.currentTime = 0;
+    const constructionAudio = new Audio('assets/sons/Contentores.mp3');
+    constructionAudio.preload = 'auto';
+    constructionAudio.volume = 0.7;
+    constructionAudio.currentTime = 0;
+
+    function entrarNoSite() {
         sessionStorage.setItem('siteEmConstrucao', 'true');
         overlay.style.display = 'none';
-        document.body.style.overflow = 'auto'; // Permitir rolagem novamente
-    }, 5000);
+        document.body.style.overflow = 'auto';
+    }
+
+    // Aguarda até o ficheiro de áudio chegar ao fim.
+    constructionAudio.addEventListener('ended', entrarNoSite, { once: true });
+    constructionAudio.addEventListener('error', entrarNoSite, { once: true });
+    constructionAudio.play().catch(entrarNoSite);
 });
 
 box.appendChild(image);
@@ -115,7 +120,9 @@ constructionStyle.textContent = `
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: transparent;
+        background-color: rgba(0, 0, 0, 0.28);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
         display: flex;
         justify-content: center;
         align-items: center;
