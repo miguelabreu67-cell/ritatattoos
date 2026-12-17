@@ -55,49 +55,34 @@ function enviarForm(e) {
 // Site em Construcao
 //------------------------//
 
-// se o visitanteb ja clicou no aviso, nao mostrar novamente
-// se o aviso ja tiver sido mostrado, nao mostrar novamente
 if (sessionStorage.getItem('siteEmConstrucao') === 'true') {
     return;
 }
 
-//cria o fundo escuro que fica por cima de todo o site.
 const overlay = document.createElement('div');
 overlay.className = 'Construction-Overlay';
-
-//cria caixa central
 const box = document.createElement('div');
 box.className = 'Construction-Box';
-
-//imagem do aviso
 const image = document.createElement('img');
 image.src = 'assets/icons/site-em-construcao.png';
 image.alt = 'Site em Construção';
 image.className = 'Construction-Image';
-
-//botao real e clicavel
 const button = document.createElement('button');
 button.className = 'Construction-Button';
 button.textContent = 'Entrar no Site';
 
-
-// Toca um som suave durante 5 segundos antes de entrar no site.
 button.addEventListener('click', function() {
     button.disabled = true;
     button.textContent = 'Aguarda... Estamos a limpar o estaleiro para a visita!';
-
-    const constructionAudio = new Audio('assets/sons/Contentores.mp3');
+    const constructionAudio = new Audio('Contentores.mp3');
     constructionAudio.preload = 'auto';
     constructionAudio.volume = 0.7;
     constructionAudio.currentTime = 0;
-
     function entrarNoSite() {
         sessionStorage.setItem('siteEmConstrucao', 'true');
         overlay.style.display = 'none';
         document.body.style.overflow = 'auto';
     }
-
-    // Aguarda até o ficheiro de áudio chegar ao fim.
     constructionAudio.addEventListener('ended', entrarNoSite, { once: true });
     constructionAudio.addEventListener('error', entrarNoSite, { once: true });
     constructionAudio.play().catch(entrarNoSite);
@@ -107,11 +92,9 @@ box.appendChild(image);
 box.appendChild(button);
 overlay.appendChild(box);
 document.body.appendChild(overlay);
-// Impede a rolagem do site enquanto o aviso estiver ativo
 document.body.style.overflow = 'hidden';
 });
 
-//CSS para funcionar em todas as paginas
 const constructionStyle = document.createElement('style');
 constructionStyle.textContent = `
      .Construction-Overlay {
@@ -150,7 +133,7 @@ constructionStyle.textContent = `
         font-weight: bold;
         cursor: pointer;
         box-shadow: 0 0 18px  rgba(246, 183, 0, 0.45);
-        transition: all 0.3s ease;  
+        transition: all 0.3s ease;
     }
     .Construction-Button:hover {
         background: #f6b700;
@@ -158,14 +141,9 @@ constructionStyle.textContent = `
         transform: scale(1.05);
         box-shadow: 0 0 25px  rgba(246, 183, 0, 0.75)
     }
-        @media (max-width: 600px) {
-        .Construction-image {
-            max-width: 300px;
+    @media (max-width: 600px) {
+        .Construction-image { max-width: 300px; }
+        .Construction-Button { font-size: 16px; padding: 12px 30px; }
     }
-        .Construction-Button {
-            font-size: 16px;
-            padding: 12px 30px;
-        }
-    }   
-`;
+");
 document.head.appendChild(constructionStyle);
