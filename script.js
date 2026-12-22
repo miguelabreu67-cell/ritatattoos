@@ -4,45 +4,21 @@ document.addEventListener("DOMContentLoaded",() => {
 window.MudarIdioma = function(lang){
   const pt = document.querySelectorAll('.pt');
   const en = document.querySelectorAll('.en');
-
   localStorage.setItem('lang', lang);
-
   if (lang === 'pt') {
     pt.forEach(el => el.classList.remove('hidden'));
     en.forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('[data-placeholder-en]').forEach(el => {
-      el.placeholder = el.dataset.placeholderPt;
-    });
-    document.querySelectorAll('[data-alt-en]').forEach(el => {
-      el.alt = el.dataset.altPt;
-    });
+    document.querySelectorAll('[data-placeholder-en]').forEach(el => { el.placeholder = el.dataset.placeholderPt; });
+    document.querySelectorAll('[data-alt-en]').forEach(el => { el.alt = el.dataset.altPt; });
   } else {
     pt.forEach(el => el.classList.add('hidden'));
     en.forEach(el => el.classList.remove('hidden'));
-    document.querySelectorAll('[data-placeholder-en]').forEach(el => {
-      el.placeholder = el.dataset.placeholderEn;
-    });
-    document.querySelectorAll('[data-alt-en]').forEach(el => {
-      el.alt = el.dataset.altEn;
-    });
+    document.querySelectorAll('[data-placeholder-en]').forEach(el => { el.placeholder = el.dataset.placeholderEn; });
+    document.querySelectorAll('[data-alt-en]').forEach(el => { el.alt = el.dataset.altEn; });
   }
 };
-
-// carregar idioma
-window.onload =() => {
-    MudarIdioma(localStorage.getItem('lang') || 'pt');
-};
-
-
-// animacao scroll
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-        }
-    });
-});
-
+window.onload =() => { MudarIdioma(localStorage.getItem('lang') || 'pt'); };
+const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); }); });
 document.querySelectorAll('.fade').forEach(el => observer.observe(el));
 
 // formulario
@@ -81,26 +57,11 @@ button.className = 'Construction-Button';
 button.textContent = 'Entrar no Site';
 
 
-// Toca um som antes de entrar no site.
+//quando o botao for clicado, remove o aviso desaparece
 button.addEventListener('click', function() {
-    button.disabled = true;
-    button.textContent = 'Aguarda... Estamos a limpar o estaleiro para a visita!';
-
-    const constructionAudio = new Audio('Contentores.mp3');
-    constructionAudio.preload = 'auto';
-    constructionAudio.volume = 0.7;
-    constructionAudio.currentTime = 0;
-
-    function entrarNoSite() {
         sessionStorage.setItem('siteEmConstrucao', 'true');
-        overlay.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
-
-    // Aguarda até o ficheiro de áudio chegar ao fim.
-    constructionAudio.addEventListener('ended', entrarNoSite, { once: true });
-    constructionAudio.addEventListener('error', entrarNoSite, { once: true });
-    constructionAudio.play().catch(entrarNoSite);
+    overlay.style.display = 'none';
+    document.body.style.overflow = 'auto'; // Permitir rolagem novamente
 });
 
 box.appendChild(image);
@@ -110,8 +71,6 @@ document.body.appendChild(overlay);
 // Impede a rolagem do site enquanto o aviso estiver ativo
 document.body.style.overflow = 'hidden';
 });
-
-//CSS para funcionar em todas as paginas
 const constructionStyle = document.createElement('style');
 constructionStyle.textContent = `
      .Construction-Overlay {
@@ -120,9 +79,7 @@ constructionStyle.textContent = `
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.28);
-        -webkit-backdrop-filter: blur(8px);
-        backdrop-filter: blur(8px);
+        background-color: transparent;
         display: flex;
         justify-content: center;
         align-items: center;
