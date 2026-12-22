@@ -81,11 +81,26 @@ button.className = 'Construction-Button';
 button.textContent = 'Entrar no Site';
 
 
-//quando o botao for clicado, remove o aviso desaparece
+// Toca um som antes de entrar no site.
 button.addEventListener('click', function() {
+    button.disabled = true;
+    button.textContent = 'Aguarda... Estamos a limpar o estaleiro para a visita!';
+
+    const constructionAudio = new Audio('Contentores.mp3');
+    constructionAudio.preload = 'auto';
+    constructionAudio.volume = 0.7;
+    constructionAudio.currentTime = 0;
+
+    function entrarNoSite() {
         sessionStorage.setItem('siteEmConstrucao', 'true');
-    overlay.style.display = 'none';
-    document.body.style.overflow = 'auto'; // Permitir rolagem novamente
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Aguarda até o ficheiro de áudio chegar ao fim.
+    constructionAudio.addEventListener('ended', entrarNoSite, { once: true });
+    constructionAudio.addEventListener('error', entrarNoSite, { once: true });
+    constructionAudio.play().catch(entrarNoSite);
 });
 
 box.appendChild(image);
@@ -105,7 +120,9 @@ constructionStyle.textContent = `
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: transparent;
+        background-color: rgba(0, 0, 0, 0.28);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
         display: flex;
         justify-content: center;
         align-items: center;
