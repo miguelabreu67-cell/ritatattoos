@@ -37,6 +37,14 @@ if (sessionStorage.getItem('siteEmConstrucao') === 'true') {
     return;
 }
 
+// Mantém o conteúdo do site desfocado enquanto o aviso e a música estão ativos.
+const siteContent = document.createElement('div');
+siteContent.id = 'site-content';
+while (document.body.firstChild) {
+    siteContent.appendChild(document.body.firstChild);
+}
+document.body.appendChild(siteContent);
+
 //cria o fundo escuro que fica por cima de todo o site.
 const overlay = document.createElement('div');
 overlay.className = 'Construction-Overlay';
@@ -58,16 +66,35 @@ button.textContent = 'Entrar no Site';
 
 
 //quando o botao for clicado, remove o aviso desaparece
-button.addEventListener('click', function() {
-        sessionStorage.setItem('siteEmConstrucao', 'true');
-    overlay.style.display = 'none';
-    document.body.style.overflow = 'auto'; // Permitir rolagem novamente
-});
 
 box.appendChild(image);
 box.appendChild(button);
 overlay.appendChild(box);
 document.body.appendChild(overlay);
+
+button.addEventListener('click', function() {
+    button.disabled = true;
+    button.textContent = 'Aguarda... Estamos a limpar o estaleiro para a visita!';
+
+    const constructionAudio = new Audio('assets/sons/Contentores.mp3');
+    constructionAudio.preload = 'auto';
+    constructionAudio.volume = 0.7;
+
+    function entrarNoSite() {
+        sessionStorage.setItem('siteEmConstrucao', 'true');
+        overlay.style.display = 'none';
+        siteContent.style.filter = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    constructionAudio.addEventListener('ended', entrarNoSite, { once: true });
+    constructionAudio.addEventListener('error', entrarNoSite, { once: true });
+
+    constructionAudio.play().catch(error => {
+        console.error('Não foi possível reproduzir o som:', error);
+        entrarNoSite();
+    });
+});
 // Impede a rolagem do site enquanto o aviso estiver ativo
 document.body.style.overflow = 'hidden';
 });

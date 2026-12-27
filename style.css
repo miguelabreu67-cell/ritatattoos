@@ -6,6 +6,11 @@ body{
     color: rgba(137, 224, 156, 0.975);
 }
 
+#site-content {
+    filter: blur(6px);
+    transition: filter 0.5s ease;
+}
+
 /* HEADER*/
 header{
     display: flex;
