@@ -131,6 +131,11 @@ form {
     .grid{
         flex-direction: column;
     }
+    .hero{
+        background size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
 }
 
 /*Logo imagem */
