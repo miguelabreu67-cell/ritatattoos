@@ -3,9 +3,24 @@ body{
     padding: 0;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial;
     background: #0a0a0a;
-    color: rgba(137, 224, 156, 0.975);
+    color: rgba(231, 228, 46, 0.594);
 }
 
+body.historia_da_tattoo {
+    background: #0a0a0a;
+    color: rgba(224, 224, 235, 0.975);
+}
+.hero .frasedeentrada {
+    font-size: 2.5rem;
+    color: white;
+    transform: perspective(250px) rotateX(5deg) rotateY(-5deg) translateZ(25px);
+    text-shadow:
+    1px 1px 0 #d92732,
+    2px 2px 0 #a51620,
+    3px 3px 0 #761018,
+    4px 4px 0 #4b0a10,
+    8px 10px 14px rgba(0, 0, 0, 0.8);;
+}
 #site-content {
     filter: blur(6px);
     transition: filter 0.5s ease;
@@ -76,6 +91,8 @@ nav a {
     background: #1a1a1a;
     padding: 30px;
     border-radius: 12px;
+    border: 0.5px solid red;
+    box-sizing: border-box;
     transition: 0.3s;
     text-decoration: none;
     color: inherit;
@@ -291,7 +308,15 @@ form {
         line-height: 1.85;
     }
 }
-
+.palavra1 { font-size: 1.7rem; }
+.palavra2 { font-size: 1.9rem; }
+.palavra3 { font-size: 2.1rem; }
+.palavra4 { font-size: 2.3rem; }
+.palavra5 { font-size: 2.5rem; }
+.palavra6 { font-size: 2.7rem; }
+.palavra7 { font-size: 2.9rem; }
+.palavra8 { font-size: 3.1rem; }
+.palavra9 { font-size: 3.3rem; }
 
 
 
