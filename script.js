@@ -142,14 +142,10 @@ constructionStyle.textContent = `
         transform: scale(1.05);
         box-shadow: 0 0 25px  rgba(246, 183, 0, 0.75)
     }
-        @media (max-width: 600px) {
-        .Construction-image {
-            max-width: 300px;
-    }
-        .Construction-Button {
-            font-size: 16px;
-            padding: 12px 30px;
+               @media (max-width: 600px) {
+                    .Construction-Image {
+                max-width: 300px;
+            }
         }
-    }   
 `;
 document.head.appendChild(constructionStyle);

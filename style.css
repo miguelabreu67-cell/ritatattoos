@@ -13,14 +13,15 @@ body.historia_da_tattoo {
 .hero .frasedeentrada {
     font-size: 2.5rem;
     color: white;
-    transform: perspective(250px) rotateX(5deg) rotateY(-5deg) translateZ(25px);
+    transform: perspective(1000px) rotateX(20deg) rotateY(-15deg) translateZ(35px);
     text-shadow:
-    1px 1px 0 #d92732,
-    2px 2px 0 #a51620,
-    3px 3px 0 #761018,
-    4px 4px 0 #4b0a10,
-    8px 10px 14px rgba(0, 0, 0, 0.8);;
-}
+     1px 1px 0 #ff777f,
+    3px 3px 0 #ed343a,
+    5px 5px 0 #c9182400,
+    7px 7px 0 #8f101b00,
+    9px 9px 0 #0f0002,
+    14px 18px 18px rgba(203, 8, 8, 0.984);  
+} 
 #site-content {
     filter: blur(6px);
     transition: filter 0.5s ease;
@@ -68,7 +69,9 @@ nav a {
     background-color: black;
 
     display: flex;
-    align-items: top;
+    align-items: flex-start;
+    padding-top: 20px;
+    box-sizing: border-box;
     justify-content: center;
     text-align: center;
 }
@@ -110,7 +113,7 @@ nav a {
 .portfolio-page h1 {
     text-align: center;
 }
-.portflio-page h2 {
+.portfolio-page h2 {
     text-align: center;
 }
 /*FORM*/
@@ -149,7 +152,7 @@ form {
         flex-direction: column;
     }
     .hero{
-        background size: cover;
+        background-color: cover;
         background-position: center center;
         background-repeat: no-repeat;
     }
@@ -181,11 +184,11 @@ form {
     transition: 0.3s;
     cursor: pointer;
 }
-
-
-
-.portfolio-grid video:hover {
-    transform: scale(0.5);
+.portfolio-grid img {
+    display: block;
+    width: 70%;
+    max-width: 650px;
+    margin: 0 auto;
 }
 
 .portfolio-grid img:hover {
